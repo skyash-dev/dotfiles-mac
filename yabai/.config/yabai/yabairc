@@ -1,0 +1,40 @@
+#!/usr/bin/env sh
+# Generated from i3 config — core yabai settings and app->space rules
+
+# Basic layout and behaviour
+yabai -m config layout bsp
+yabai -m config mouse_modifier alt
+yabai -m config mouse_action1 move
+yabai -m config mouse_action2 resize
+yabai -m config window_gap 0
+yabai -m config top_padding 0
+yabai -m config bottom_padding 0
+yabai -m config left_padding 0
+yabai -m config right_padding 0
+yabai -m config focus_follows_mouse on
+yabai -m config window_placement second_child
+
+# Make sure spaces exist (create them manually or with skhd/AppleScript if needed)
+# Map applications to spaces similar to i3 `assign` rules
+yabai -m rule --add app="^Firefox$" space=1
+yabai -m rule --add app="^Code$" space=4
+yabai -m rule --add app="^Visual Studio Code$" space=4
+yabai -m rule --add app="^Ghostty$" space=3
+yabai -m rule --add app="^Obsidian$" space=6
+
+# Floating windows (dialogs, prompts) — treat common titles as floating
+yabai -m rule --add title="^Preferences$" manage=off
+yabai -m rule --add title="^About" manage=off
+
+# Autostart apps (launch on login)
+open -a "Firefox"
+# Ghostty terminal emulator
+open -a "Ghostty"
+# VS Code
+open -a "Visual Studio Code"
+# Obsidian
+open -a "Obsidian"
+# Focus first space
+yabai -m space --focus 1
+
+exit 0
